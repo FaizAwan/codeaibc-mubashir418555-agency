@@ -2,6 +2,31 @@
 (function () {
     "use strict";
 
+    /* ----- Loading screen ----- */
+    const loader = document.getElementById("loader");
+
+    function hideLoader() {
+        if (!loader) return;
+        loader.classList.add("hidden");
+        document.body.classList.remove("loading");
+    }
+
+    if (loader) {
+        document.body.classList.add("loading");
+        // Hide once the page (fonts/images) has loaded,
+        // with a small minimum display time so the animation is visible.
+        var minTime = new Promise(function (resolve) {
+            setTimeout(resolve, 900);
+        });
+        var loaded = new Promise(function (resolve) {
+            if (document.readyState === "complete") resolve();
+            else window.addEventListener("load", resolve, { once: true });
+        });
+        Promise.all([minTime, loaded]).then(hideLoader);
+        // Safety net: never keep the user waiting more than 4 seconds
+        setTimeout(hideLoader, 4000);
+    }
+
     /* ----- Mobile menu toggle ----- */
     const navToggle = document.querySelector(".nav-toggle");
     const navList = document.querySelector(".nav-list");
@@ -84,8 +109,13 @@
     }
 
     /* ----- Scroll reveal for cards ----- */
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const revealTargets = document.querySelectorAll(".card, .portfolio-item, .faq-list details");
-    if ("IntersectionObserver" in window && revealTargets.length) {
+
+    if (reduceMotion) {
+        // Respect user preference: show everything immediately
+        revealTargets.forEach(function (el) { el.classList.add("revealed"); });
+    } else if ("IntersectionObserver" in window && revealTargets.length) {
         const io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
@@ -95,5 +125,7 @@
             });
         }, { threshold: 0.12 });
         revealTargets.forEach(function (el) { io.observe(el); });
+    } else {
+        revealTargets.forEach(function (el) { el.classList.add("revealed"); });
     }
 })();
