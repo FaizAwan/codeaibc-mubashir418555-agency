@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Instagram story ad for a boutique">
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#g2)"/>
+  <rect x="180" y="60" width="240" height="280" rx="20" fill="#ffffff" opacity="0.95"/>
+  <rect x="210" y="100" width="180" height="140" rx="12" fill="#ff7a00" opacity="0.5"/>
+  <rect x="210" y="260" width="180" height="16" rx="8" fill="#0b1f3a"/>
+  <rect x="210" y="290" width="120" height="12" rx="6" fill="#5b6b85"/>
+  <text x="300" y="380" text-anchor="middle" fill="#e6ecf5" font-family="sans-serif" font-size="14">Sample boutique story ad — replace with real work</text>
+</svg>
